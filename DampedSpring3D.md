@@ -35,23 +35,23 @@ func _process(delta: float) -> void:
 
 Updates the spring inertia state, and returns a new value.
 
-Call this once per frame (or physics tick), passing in the value returned by the previous call as [param value].
-If [param parameters] is `null`, [velocity](#member-velocity) is left unchanged and [param value] is returned as-is.
+Call this once per frame (or physics tick), passing in the value returned by the previous call as _value_.
+If _parameters_ is `null`, [velocity](#member-velocity) is left unchanged and _value_ is returned as-is.
 
 <a name="method-update_blend"></a>
 ### update_blend
 
 `Vector3` **update_blend**(`float` delta, `Vector3` value, `Vector3` target_value, `DampedSpringParameters` parameters_a, `DampedSpringParameters` parameters_b, `float` weight)
 
-Like [update](#method-update), but blends smoothly between two [DampedSpringParameters](./DampedSpringParameters) tunings instead of using just one: the spring/damping constants used for this step are linearly interpolated between [param parameters_a] and [param parameters_b] by [param weight] (`0.0` = fully [param parameters_a], `1.0` = fully [param parameters_b]). Useful for crossfading between two "feels" (e.g. a relaxed and a snappy tuning) over time, rather than jumping between them.
+Like [update](#method-update), but blends smoothly between two [DampedSpringParameters](./DampedSpringParameters) tunings instead of using just one: the spring/damping constants used for this step are linearly interpolated between _parameters_a_ and _parameters_b_ by _weight_ (`0.0` = fully _parameters_a_, `1.0` = fully _parameters_b_). Useful for crossfading between two "feels" (e.g. a relaxed and a snappy tuning) over time, rather than jumping between them.
 
-If either [param parameters_a] or [param parameters_b] is `null`, [velocity](#member-velocity) is left unchanged and [param value] is returned as-is.
+If either _parameters_a_ or _parameters_b_ is `null`, [velocity](#member-velocity) is left unchanged and _value_ is returned as-is.
 
 <a name="method-update_constants"></a>
 ### update_constants
 
 `Vector3` **update_constants**(`float` delta, `Vector3` value, `Vector3` target_value, `float` spring_constant, `float` damping_constant)
 
-Like [update](#method-update), but takes the spring's [param spring_constant]/[param damping_constant] coefficients directly instead of a [DampedSpringParameters](./DampedSpringParameters) resource -- e.g. [spring_constant](./DampedSpringParameters#member-spring_constant)/[damping_constant](./DampedSpringParameters#member-damping_constant), or values computed/blended by the caller.
+Like [update](#method-update), but takes the spring's _spring_constant_/_damping_constant_ coefficients directly instead of a [DampedSpringParameters](./DampedSpringParameters) resource -- e.g. [spring_constant](./DampedSpringParameters#member-spring_constant)/[damping_constant](./DampedSpringParameters#member-damping_constant), or values computed/blended by the caller.
 
 This method is added for advanced manual spring blending use cases, or if you wish to specify damped spring parameters in a different way.
