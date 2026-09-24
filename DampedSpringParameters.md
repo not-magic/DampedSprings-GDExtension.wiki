@@ -26,8 +26,6 @@ Because it's a plain, stateless **Resource**, one [DampedSpringParameters](./Dam
 ## Methods
 
 <a name="method-setup"></a>
-### setup
-
-`void` **setup**(`float` p_time, `float` p_damping)
+### `void setup(float p_time, float p_damping)`
 
 Sets [time](#member-time) and [damping](#member-damping) together and recomputes the spring's internal coefficients once. Prefer this over setting [time](#member-time) and [damping](#member-damping) separately when changing both, since each of those setters also triggers its own recomputation.

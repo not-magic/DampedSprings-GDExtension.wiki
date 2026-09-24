@@ -30,8 +30,7 @@ func _process(delta: float) -> void:
 ## Methods
 
 <a name="method-update"></a>
-### ```gdscript
-float update(float delta, float value, float target_value, DampedSpringParameters parameters)```
+### `float update(float delta, float value, float target_value, DampedSpringParameters parameters)`
 
 Updates the spring inertia state, and returns a new value.
 
@@ -39,17 +38,13 @@ Call this once per frame (or physics tick), passing in the value returned by the
 If _parameters_ is `null`, [velocity](#member-velocity) is left unchanged and _value_ is returned as-is.
 
 <a name="method-update_blend"></a>
-### update_blend
-
-`float` **update_blend**(`float` delta, `float` value, `float` target_value, `DampedSpringParameters` parameters_a, `DampedSpringParameters` parameters_b, `float` weight)
+### `float update_blend(float delta, float value, float target_value, DampedSpringParameters parameters_a, DampedSpringParameters parameters_b, float weight)`
 
 Like [update](#method-update), but blends smoothly between two [DampedSpringParameters](./DampedSpringParameters) tunings instead of using just one: the spring/damping constants used for this step are linearly interpolated between _parameters_a_ and _parameters_b_ by _weight_ (`0.0` = fully _parameters_a_, `1.0` = fully _parameters_b_). Useful for crossfading between two "feels" (e.g. a relaxed and a snappy tuning) over time, rather than jumping between them.
 If either _parameters_a_ or _parameters_b_ is `null`, [velocity](#member-velocity) is left unchanged and _value_ is returned as-is.
 
 <a name="method-update_constants"></a>
-### update_constants
-
-`float` **update_constants**(`float` delta, `float` value, `float` target_value, `float` spring_constant, `float` damping_constant)
+### `float update_constants(float delta, float value, float target_value, float spring_constant, float damping_constant)`
 
 Like [update](#method-update), but takes the spring's _spring_constant_/_damping_constant_ coefficients directly instead of a [DampedSpringParameters](./DampedSpringParameters) resource -- e.g. [spring_constant](./DampedSpringParameters#member-spring_constant)/[damping_constant](./DampedSpringParameters#member-damping_constant), or values computed/blended by the caller.
 
