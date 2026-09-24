@@ -8,19 +8,17 @@ A damped spring that smooths a **float** value toward a target.
 
 A spring instance. You should create and update one spring instance for each value you wish to smooth.
 
-		See also [DampedSpring2D](./DampedSpring2D) and [DampedSpring3D](./DampedSpring3D) for the **Vector2**/**Vector3** equivalents.
+See also [DampedSpring2D](./DampedSpring2D) and [DampedSpring3D](./DampedSpring3D) for the **Vector2**/**Vector3** equivalents.
 
 ## Tutorials
 
 ```gdscript
+var spring := DampedSpring.new()
+var spring_params := DampedSpringParameters.new()
+var value := 0.0
 
-		var spring := DampedSpring.new()
-		var spring_params := DampedSpringParameters.new()
-		var value := 0.0
-
-		func _process(delta: float) -> void:
-		    value = spring.update(delta, value, target_value, spring_params)
-		
+func _process(delta: float) -> void:
+    value = spring.update(delta, value, target_value, spring_params)
 ```
 
 ## Properties
@@ -38,8 +36,8 @@ A spring instance. You should create and update one spring instance for each val
 
 Updates the spring inertia state, and returns a new value.
 
-				Call this once per frame (or physics tick), passing in the value returned by the previous call as [param value].
-				If [param parameters] is `null`, [velocity](#member-velocity) is left unchanged and [param value] is returned as-is.
+Call this once per frame (or physics tick), passing in the value returned by the previous call as [param value].
+If [param parameters] is `null`, [velocity](#member-velocity) is left unchanged and [param value] is returned as-is.
 
 <a name="method-update_blend"></a>
 ### update_blend
@@ -47,7 +45,7 @@ Updates the spring inertia state, and returns a new value.
 `float` **update_blend**(`float` delta, `float` value, `float` target_value, `DampedSpringParameters` parameters_a, `DampedSpringParameters` parameters_b, `float` weight)
 
 Like [update](#method-update), but blends smoothly between two [DampedSpringParameters](./DampedSpringParameters) tunings instead of using just one: the spring/damping constants used for this step are linearly interpolated between [param parameters_a] and [param parameters_b] by [param weight] (`0.0` = fully [param parameters_a], `1.0` = fully [param parameters_b]). Useful for crossfading between two "feels" (e.g. a relaxed and a snappy tuning) over time, rather than jumping between them.
-				If either [param parameters_a] or [param parameters_b] is `null`, [velocity](#member-velocity) is left unchanged and [param value] is returned as-is.
+If either [param parameters_a] or [param parameters_b] is `null`, [velocity](#member-velocity) is left unchanged and [param value] is returned as-is.
 
 <a name="method-update_constants"></a>
 ### update_constants
@@ -56,4 +54,4 @@ Like [update](#method-update), but blends smoothly between two [DampedSpringPara
 
 Like [update](#method-update), but takes the spring's [param spring_constant]/[param damping_constant] coefficients directly instead of a [DampedSpringParameters](./DampedSpringParameters) resource -- e.g. [spring_constant](./DampedSpringParameters#member-spring_constant)/[damping_constant](./DampedSpringParameters#member-damping_constant), or values computed/blended by the caller.
 
-				This method is added for advanced manual spring blending use cases, or if you wish to specify damped spring parameters in a different way.
+This method is added for advanced manual spring blending use cases, or if you wish to specify damped spring parameters in a different way.

@@ -8,7 +8,7 @@ Tuning (response time and damping) for a damped spring, shared by [DampedSpring]
 
 A **Resource** holding how quickly a damped spring responds ([time](#member-time)) and whether it overshoots, settles cleanly, or lags behind ([damping](#member-damping)). It doesn't hold any spring state itself. That state lives on [DampedSpring](./DampedSpring), [DampedSpring2D](./DampedSpring2D), or [DampedSpring3D](./DampedSpring3D), which read a [DampedSpringParameters](./DampedSpringParameters) resource every time their `update()` method is called.
 
-		Because it's a plain, stateless **Resource**, one [DampedSpringParameters](./DampedSpringParameters) can be shared by many spring instances that should all move with the same feel -- for example, every draggable UI element in a menu using the same "snappy" tuning.
+Because it's a plain, stateless **Resource**, one [DampedSpringParameters](./DampedSpringParameters) can be shared by many spring instances that should all move with the same feel -- for example, every draggable UI element in a menu using the same "snappy" tuning.
 
 ## Tutorials
 
