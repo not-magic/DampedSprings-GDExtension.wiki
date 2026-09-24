@@ -30,9 +30,7 @@ func _process(delta: float) -> void:
 ## Methods
 
 <a name="method-update"></a>
-### update
-
-`float` **update**(`float` delta, `float` value, `float` target_value, `DampedSpringParameters` parameters)
+### `float` **update**(`float` delta, `float` value, `float` target_value, `DampedSpringParameters` parameters)
 
 Updates the spring inertia state, and returns a new value.
 
