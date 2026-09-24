@@ -8,7 +8,7 @@ A damped spring that smooths a [float] value toward a target.
 
 Holds only the [member velocity] state needed to continue a damped-spring simulation from one call to [method update] to the next. [DampedSpring] doesn't store the spring's current value or target itself -- both are passed into [method update] each time, along with a [DampedSpringParameters] resource describing how the spring should respond.
 		This lets a single [DampedSpring](./DampedSpring) instance be reused for different values and targets, and lets one [DampedSpringParameters] resource be shared by many springs at once.
-		See also [DampedSpring2D] and [DampedSpring3D] for the [Vector2]/[Vector3] equivalents.
+		See also [DampedSpring2D] and [DampedSpring3D](./DampedSpring3D) for the [Vector2]/[Vector3] equivalents.
 		
 ```
 
